@@ -526,6 +526,35 @@ approval last. Guardrails reduce risk; they do not remove it.
 Blocked inputs return a clear "Blocked by guardrails: ..." message
 (HTTP 400 on `/runs`, 429 when rate-limited).
 
+## Local LLM with Ollama (no API tokens)
+
+The project does not depend entirely on free online AI APIs, whose token
+limits and quotas can stop working mid-demo. It integrates a **local LLM**
+through [Ollama](https://ollama.com), running on the developer's own
+computer:
+
+- Provider chain (`backend/app/llm.py`): **local Ollama first**, then
+  OpenRouter/Groq/Gemini fallback, then deterministic mock output.
+  If one provider fails or its quota is exhausted, the next one answers.
+  Set `LLM_PREFER=online` to flip the order.
+- Enable it with environment variables (no key needed for Ollama):
+
+```bash
+OLLAMA_MODEL=qwen2.5-coder:1.5b
+OLLAMA_BASE_URL=http://localhost:11434/v1
+```
+
+- Model choice for modest hardware (8 GB RAM, integrated graphics,
+  dual-core CPU): **`qwen2.5-coder:1.5b`** (~1 GB download) — a code-focused
+  model that stays responsive on CPU. `llama3.2:1b` is the fastest option;
+  7B-class models are too slow on such machines.
+- Setup: install Ollama, run `ollama pull qwen2.5-coder:1.5b`, start the
+  backend locally, and check `GET /health` — `llm_mode` shows
+  `ollama:qwen2.5-coder:1.5b`.
+- Note: a cloud-deployed backend cannot reach Ollama on a personal PC.
+  Local mode applies when the backend runs on the same computer as Ollama
+  (development/demo); the deployed instance keeps online + mock fallback.
+
 ## LangSmith tracing
 
 The LangGraph pipeline is connected to [LangSmith](https://smith.langchain.com).
