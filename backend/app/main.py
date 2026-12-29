@@ -29,7 +29,7 @@ app = FastAPI(title="IssueToPR AI", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
-    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_origin_regex=r"https://.*\.(vercel|netlify)\.app",
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "Authorization"],
 )

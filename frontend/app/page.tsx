@@ -40,6 +40,7 @@ export default function HomePage() {
           <a href="#agents">Agents</a>
           <a href="#mcp">MCP</a>
           <a href="#guardrails">Guardrails</a>
+          <a href="#local-llm">Local LLM</a>
           <a href="https://github.com/thisishammaddev/patchloop-ai" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
         <a className="home-cta small" href="/app">Open IssueToPR <span aria-hidden>→</span></a>
@@ -173,6 +174,33 @@ export default function HomePage() {
               <p>{text}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+
+      <section className="home-section" id="local-llm">
+        <p className="home-kicker">Local LLM fallback</p>
+        <div className="home-split">
+          <h2>No tokens? The local model takes over.</h2>
+          <div className="home-copy">
+            <p>
+              Free online AI APIs have token limits and quotas — when they run out,
+              most projects simply stop. IssueToPR does not depend on them. It
+              integrates a <strong>local LLM through Ollama</strong>, running on the
+              developer&apos;s own computer with no API tokens at all.
+            </p>
+            <p>
+              The provider chain is <strong>local first</strong>: Ollama
+              (<code>qwen2.5-coder:1.5b</code>, chosen for modest hardware — 8 GB RAM,
+              integrated graphics) answers first, online providers are fallback, and
+              deterministic mock output is the last resort. If one provider fails or
+              its quota is exhausted, the next one answers automatically.
+            </p>
+            <p className="home-note">
+              Current mode is visible live in the system status above and at the API
+              health endpoint — <code>ollama:qwen2.5-coder:1.5b</code> when running locally.
+            </p>
+          </div>
         </div>
       </section>
 
